@@ -48,6 +48,11 @@ export const ERROR_MESSAGE_KEYS: Record<string, string> = {
   ORDER_NOT_FOUND: "orderNotFound",
   ORDER_DELETE_FAILED: "orderDeleteFailed",
   ORDER_UPDATE_FAILED: "orderUpdateFailed",
+  REVIEWS_FETCH_FAILED: "reviewsFetchFailed",
+  REVIEW_SAVE_FAILED: "reviewSaveFailed",
+  REVIEW_ALREADY_EXISTS: "reviewAlreadyExists",
+  REVIEW_INVALID: "reviewInvalid",
+  REVIEW_SUMMARY_FAILED: "reviewSummaryFailed",
 };
 
 // Thrown inside the server layer by fetchInstance so actions can read the

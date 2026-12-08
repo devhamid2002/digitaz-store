@@ -171,7 +171,12 @@
       "userSaveFailed": "Could not update the user. Please try again.",
       "userDeleteFailed": "Could not delete the user. Please try again.",
       "userConflict": "That email or phone number is already in use.",
-      "userSelfAction": "You cannot delete or demote your own admin account."
+      "userSelfAction": "You cannot delete or demote your own admin account.",
+      "reviewsFetchFailed": "Could not load reviews. Please try again.",
+      "reviewSaveFailed": "Could not submit your review. Please try again.",
+      "reviewAlreadyExists": "You have already reviewed this product.",
+      "reviewInvalid": "Please provide a rating and a review.",
+      "reviewSummaryFailed": "Could not analyze the reviews right now. Please try again later."
     },
 
     "auth": {
@@ -318,7 +323,7 @@
       "increaseQuantity": "Increase quantity",
       "decreaseQuantity": "Decrease quantity",
       "wishlist": "Wishlist",
-      "reviews": "Reviews",
+      "ratings": "ratings",
       "brand": "Brand",
       "productCode": "SKU",
       "inStock": "In stock",
@@ -341,6 +346,32 @@
         "beige": "Beige",
         "black": "Black"
       }
+    },
+
+    "reviews": {
+      "title": "Customer reviews",
+      "summaryTitle": "Smart review analysis",
+      "summaryError": "Sorry, we couldn't analyze the reviews right now. Please check back in a little while.",
+      "subtitle": "{count, plural, one {# review} other {# reviews}}",
+      "writeReview": "Write a review",
+      "signInToReview": "Sign in to write a review",
+      "alreadyReviewed": "Review submitted",
+      "empty": "No reviews yet. Be the first to share your experience.",
+      "user": "User",
+      "dialogTitle": "Write a review",
+      "dialogSubtitle": "Share your experience with {product}.",
+      "rating": "Rating",
+      "ratingValue": "{value} out of 5 stars",
+      "ratingInvalid": "Please choose a rating.",
+      "comment": "Review",
+      "commentPlaceholder": "What did you like or dislike about this product?",
+      "commentInvalid": "Please write at least 3 characters.",
+      "submit": "Submit review",
+      "submitting": "Submitting...",
+      "cancel": "Cancel",
+      "close": "Close",
+      "submitted": "Your review has been submitted.",
+      "submitError": "Could not submit your review. Please try again."
     },
 
     "cart": {
