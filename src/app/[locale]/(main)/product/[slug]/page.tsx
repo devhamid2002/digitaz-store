@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import { setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
@@ -5,6 +6,12 @@ import { getProductBySlug } from "@/features/products/actions/product.action";
 import ProductGallery from "@/features/products/components/ProductGallery";
 import ProductDetails from "@/features/products/components/ProductDetails";
 import { getMyCart } from "@/features/cart/actions/cart.action";
+import { getProductReviews } from "@/features/reviews/actions/review.action";
+import ProductReviews from "@/features/reviews/components/ProductReviews";
+import ReviewSummary, {
+  ReviewSummarySkeleton,
+} from "@/features/reviews/components/ReviewSummary";
+import { auth } from "@/lib/auth";
 
 type Props = {
   params: Promise<{ locale: string; slug: string }>;
@@ -27,7 +34,13 @@ export default async function ProductPage({ params }: Props) {
   const { locale, slug } = await params;
   setRequestLocale(locale);
 
-  const result = await getProductBySlug(slug);
+  const [result, cart, reviewsResult, session] = await Promise.all([
+    getProductBySlug(slug),
+    // Missing cookie on a first visit means "no cart yet" — don't fail the page
+    getMyCart().catch(() => undefined),
+    getProductReviews(slug),
+    auth(),
+  ]);
 
   // Unknown slugs render the locale not-found boundary instead of an empty page
   if ("error" in result) {
@@ -35,9 +48,7 @@ export default async function ProductPage({ params }: Props) {
   }
 
   const product = result.data;
-
-  // Missing cookie on a first visit means "no cart yet" — don't fail the page
-  const cart = await getMyCart().catch(() => undefined);
+  const reviews = "data" in reviewsResult ? reviewsResult.data : [];
 
   return (
     <main className="mx-auto my-4 w-full max-w-[1440px]">
@@ -50,6 +61,20 @@ export default async function ProductPage({ params }: Props) {
             cart={cart}
           />
         </div>
+
+        <ProductReviews
+          slug={product.slug}
+          productName={product.name}
+          initialReviews={reviews}
+          isAuthenticated={Boolean(session?.user)}
+          summarySlot={
+            reviews.length > 0 ? (
+              <Suspense fallback={<ReviewSummarySkeleton />}>
+                <ReviewSummary slug={product.slug} />
+              </Suspense>
+            ) : null
+          }
+        />
       </div>
     </main>
   );

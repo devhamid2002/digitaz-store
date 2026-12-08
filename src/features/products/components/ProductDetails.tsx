@@ -108,7 +108,7 @@ export default function ProductDetails({
         </span>
 
         <span className="text-[13px] text-gray-500 sm:text-sm dark:text-gray-400">
-          ({product.ratingCount} {t("reviews")})
+          ({product.ratingCount} {t("ratings")})
         </span>
       </div>
 
