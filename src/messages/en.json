@@ -12,7 +12,7 @@
     },
   
     "header": {
-      "shipping": "Free shipping worldwide. Orders over $200",
+      "shipping": "Free shipping across Iran. Orders over 500,000 Toman",
   
       "findStore": "Find a store",
       "customerCare": "Customer care",
@@ -83,15 +83,15 @@
     "features": {
       "freeShipping": {
         "title": "Free Shipping",
-        "subtitle": "For all orders over $100"
+        "subtitle": "For orders over 500,000 Toman"
       },
       "support": {
         "title": "24/7 Support",
         "subtitle": "Shop with an expert"
       },
       "returns": {
-        "title": "Returns & Refunds",
-        "subtitle": "Free returns over $200"
+        "title": "Refunds",
+        "subtitle": "Within 48 hours"
       },
       "payment": {
         "title": "Secure Payment",
@@ -326,9 +326,9 @@
       "off": "OFF",
       "sizeGuide": "Size Guide",
       "freeDelivery": "Free Shipping",
-      "freeDeliveryHint": "On orders over $99",
-      "returns": "Easy Returns",
-      "returnsHint": "30-day return policy",
+      "freeDeliveryHint": "On orders over 500,000 Toman",
+      "returns": "Refunds",
+      "returnsHint": "Within 48 hours",
       "securePayment": "Secure Payment",
       "securePaymentHint": "100% secure checkout",
       "details": "Details",
