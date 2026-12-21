@@ -2,6 +2,7 @@
 
 import { useMemo } from "react";
 import Image from "next/image";
+import { Flame } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import { Link } from "@/i18n/routing";
 import StarRating from "@/components/StarRating";
@@ -23,15 +24,12 @@ export default function FeaturedProductCard({ product }: FeaturedProductCardProp
 
   return (
     <div className="relative flex flex-col items-center bg-white dark:bg-neutral-800 rounded-xl border-2 shadow dark:border-neutral-500 p-6 h-full">
-      {product.discount && (
-        <span className="absolute top-4 left-4 bg-red-500 text-white text-xs font-bold px-2.5 py-1 rounded-lg">
-          -{product.discount}%
+      <div className="mb-4 flex flex-wrap items-center justify-center gap-2">
+        <span className="inline-flex items-center gap-1.5 rounded-full bg-red-50 px-3 py-1 text-xs font-bold text-red-600 dark:bg-red-500/10 dark:text-red-400">
+          <Flame aria-hidden="true" className="size-3.5" />
+          {t("featuredDeal")}
         </span>
-      )}
-
-      <h2 className="text-xl font-bold text-gray-900 dark:text-gray-100 mb-4 text-center">
-        {t("specialOffers")}
-      </h2>
+      </div>
 
       <Link
         href={`/product/${product.slug}`}
@@ -47,18 +45,18 @@ export default function FeaturedProductCard({ product }: FeaturedProductCardProp
       </Link>
 
       <div className="w-full text-center flex-1 flex flex-col justify-center">
-        <p className="text-xs text-gray-400 dark:text-gray-500 mb-1">{product.category}</p>
+        <p className="text-xs text-gray-500 dark:text-gray-400 mb-1">{product.category}</p>
         <h3 className="text-sm font-bold text-gray-900 dark:text-gray-100 leading-6 mb-3 min-h-12">
           {product.name}
         </h3>
 
         <div className="flex items-center justify-center gap-2 mb-2">
           {product.discount && product.originalPrice && (
-            <span className="text-sm text-gray-400 dark:text-gray-500 line-through">
+            <span className="text-sm text-gray-500 dark:text-gray-400 line-through">
               {formatPrice(product.originalPrice, locale)}
             </span>
           )}
-          <span className="text-lg font-bold text-red-500">
+          <span className="text-lg font-bold text-red-600 dark:text-red-400">
             {formatPrice(product.price, locale)}
           </span>
         </div>
@@ -77,7 +75,7 @@ export default function FeaturedProductCard({ product }: FeaturedProductCardProp
           </div>
         </div>
 
-        <p className="text-xs text-gray-400 dark:text-gray-500 mt-3">
+        <p className="text-xs text-gray-500 dark:text-gray-400 mt-3">
           {t("offerRemaining")}
         </p>
       </div>

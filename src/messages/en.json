@@ -333,6 +333,7 @@
       "securePaymentHint": "100% secure checkout",
       "details": "Details",
       "specialOffers": "Special Offers",
+      "featuredDeal": "Featured deal",
       "hurryUp": "Hurry up! Time left for this offer:",
       "offerRemaining": "Remaining until the offer ends!",
       "colors": {
@@ -510,6 +511,49 @@
       "next": "Next",
       "morePages": "More pages",
       "pageLabel": "Page"
+    },
+
+    "homeBelow": {
+      "showcase": {
+        "title": "Special offers",
+        "viewAll": "View all products",
+        "empty": "No products to show yet",
+        "emptyHint": "New products will be added here soon.",
+        "emptyCta": "Browse the store"
+      },
+      "categories": {
+        "title": "Categories",
+        "viewAll": "View all",
+        "productCount": "{count, plural, one {# product} other {# products}}"
+      },
+      "carousels": {
+        "discountBadge": "Special discount",
+        "offerBadge": "Featured pick",
+        "freeShipping": "Free shipping",
+        "percentOff": "{discount}% off",
+        "previous": "Previous products",
+        "next": "Next products",
+        "offers": {
+          "title": "Special discounts",
+          "cta": "View all",
+          "upTo": "Up to {discount}% off",
+          "fallback": "Today's pick"
+        },
+        "bestSellers": {
+          "title": "Digitaz best sellers",
+          "cta": "View all"
+        }
+      },
+      "collection": {
+        "badge": "Sound collection",
+        "title": "Pure sound, no limits",
+        "description": "From professional headphones to everyday earbuds — a collection for hearing every detail, backed by authenticity guarantees and fast delivery.",
+        "bullet1": "Authentic products",
+        "bullet2": "Fast delivery across Iran",
+        "bullet3": "48-hour refunds",
+        "cta": "Explore the sound collection",
+        "imageAlt": "Curated headphones and earbuds from Digitaz"
+      }
     },
 
     "footer": {
