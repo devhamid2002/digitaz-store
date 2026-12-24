@@ -4,6 +4,7 @@ import Image from "next/image";
 import { useFormatter, useLocale, useTranslations } from "next-intl";
 import { Truck } from "lucide-react";
 
+import { FREE_SHIPPING_THRESHOLD } from "@/features/cart/utils/cartPricing";
 import { Link } from "@/i18n/routing";
 import { formatPrice, type Locale } from "@/utils/format";
 import type { Product } from "../types/product";
@@ -16,9 +17,6 @@ interface CarouselProductCardProps {
   // Optional ribbon for curated picks that are not individually discounted
   badgeFallback?: string;
 }
-
-// Matches the free-shipping threshold advertised in the FeaturesBar copy
-const FREE_SHIPPING_THRESHOLD = 500_000;
 
 const cardStyles: Record<CarouselVariant, string> = {
   brand:
