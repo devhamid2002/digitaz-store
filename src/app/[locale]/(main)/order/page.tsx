@@ -134,6 +134,7 @@ export default async function Page({ params, searchParams }: Props) {
             totalPrice={cart.totalPrice}
             locale={locale as Locale}
             paymentMethod={paymentMethod}
+            reviewedTotalPrice={Number(cart.totalPrice)}
           />
         </div>
       </div>

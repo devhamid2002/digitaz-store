@@ -146,6 +146,7 @@
       "cartFetchFailed": "Could not load your cart. Please try again.",
       "cartInvalid": "Some cart items are invalid. Please review your cart.",
       "cartEmpty": "Your cart is empty.",
+      "cartChanged": "Your cart or order total has changed. Please review the updated total and confirm again.",
       "productOutOfStock": "This product is out of stock or no longer has enough quantity.",
       "addressRequired": "Please add a delivery address to continue.",
       "addressNotFound": "Address not found.",
