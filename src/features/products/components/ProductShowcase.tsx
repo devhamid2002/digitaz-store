@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowRight, PackageOpen } from "lucide-react";
+import { ArrowRight, PackageOpen, TriangleAlert } from "lucide-react";
 import { useTranslations } from "next-intl";
 
 import SectionHeader from "@/components/SectionHeader";
@@ -13,8 +13,11 @@ import ProductGridSkeleton from "./ProductGridSkeleton";
 
 export default function ProductShowcase() {
   const t = useTranslations("homeBelow.showcase");
-  // Subscribe to the shared catalog; loading shows skeletons and failures toast
-  const { data, isLoading } = useActionQuery(["products"], getProducts);
+  // Subscribe to the shared catalog; loading shows skeletons, failures an error
+  const { data, isLoading, isError } = useActionQuery(
+    ["products"],
+    getProducts
+  );
   const products = data?.products ?? [];
 
   // Featured card anchors the desktop grid center; regular items fill around it
@@ -37,6 +40,22 @@ export default function ProductShowcase() {
 
         {isLoading ? (
           <ProductGridSkeleton />
+        ) : isError ? (
+          <div
+            role="alert"
+            className="flex flex-col items-center justify-center rounded-3xl border border-destructive/30 bg-destructive/5 px-6 py-16 text-center"
+          >
+            <TriangleAlert
+              aria-hidden="true"
+              className="size-10 text-destructive"
+            />
+            <h3 className="mt-4 text-lg font-semibold text-gray-900 dark:text-gray-100">
+              {t("error")}
+            </h3>
+            <p className="mt-1 max-w-md text-sm leading-6 text-gray-500 dark:text-gray-400">
+              {t("errorHint")}
+            </p>
+          </div>
         ) : products.length === 0 ? (
           <div className="flex flex-col items-center justify-center rounded-3xl border border-dashed border-gray-300 px-6 py-16 text-center dark:border-white/10">
             <PackageOpen
@@ -111,7 +130,7 @@ export default function ProductShowcase() {
           </>
         )}
 
-        {!isLoading && products.length > 0 && (
+        {!isLoading && !isError && products.length > 0 && (
           <div className="mt-8 flex justify-center lg:hidden">
             <Link
               href="/search"

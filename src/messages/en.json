@@ -517,6 +517,8 @@
       "showcase": {
         "title": "Special offers",
         "viewAll": "View all products",
+        "error": "Could not load products",
+        "errorHint": "Something went wrong while loading products. Please try again.",
         "empty": "No products to show yet",
         "emptyHint": "New products will be added here soon.",
         "emptyCta": "Browse the store"
