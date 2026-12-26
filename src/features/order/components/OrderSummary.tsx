@@ -19,6 +19,7 @@ type Props = {
   totalPrice: string;
   locale: Locale;
   paymentMethod: PaymentMethod;
+  reviewedTotalPrice: number;
 };
 
 export default function OrderSummary({
@@ -27,6 +28,7 @@ export default function OrderSummary({
   totalPrice,
   locale,
   paymentMethod,
+  reviewedTotalPrice,
 }: Props) {
   const t = useTranslations("order");
   const router = useRouter();
@@ -37,10 +39,14 @@ export default function OrderSummary({
     if (isPending) return;
 
     startTransition(async () => {
-      const result = await createOrder(paymentMethod);
+      const result = await createOrder(paymentMethod, reviewedTotalPrice);
 
       if ("error" in result) {
         toast.add({ type: "error", title: result.error.message });
+
+        // Refresh the server-rendered review so the customer sees the new
+        // totals and has to confirm them with another submission.
+        if (result.error.code === "CART_CHANGED") router.refresh();
         return;
       }
 

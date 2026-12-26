@@ -12,7 +12,7 @@
     },
   
     "header": {
-      "shipping": "Free shipping worldwide. Orders over $200",
+      "shipping": "Free shipping across Iran. Orders over 500,000 Toman",
   
       "findStore": "Find a store",
       "customerCare": "Customer care",
@@ -83,15 +83,15 @@
     "features": {
       "freeShipping": {
         "title": "Free Shipping",
-        "subtitle": "For all orders over $100"
+        "subtitle": "For orders over 500,000 Toman"
       },
       "support": {
         "title": "24/7 Support",
         "subtitle": "Shop with an expert"
       },
       "returns": {
-        "title": "Returns & Refunds",
-        "subtitle": "Free returns over $200"
+        "title": "Refunds",
+        "subtitle": "Within 48 hours"
       },
       "payment": {
         "title": "Secure Payment",
@@ -146,6 +146,7 @@
       "cartFetchFailed": "Could not load your cart. Please try again.",
       "cartInvalid": "Some cart items are invalid. Please review your cart.",
       "cartEmpty": "Your cart is empty.",
+      "cartChanged": "Your cart or order total has changed. Please review the updated total and confirm again.",
       "productOutOfStock": "This product is out of stock or no longer has enough quantity.",
       "addressRequired": "Please add a delivery address to continue.",
       "addressNotFound": "Address not found.",
@@ -331,13 +332,14 @@
       "off": "OFF",
       "sizeGuide": "Size Guide",
       "freeDelivery": "Free Shipping",
-      "freeDeliveryHint": "On orders over $99",
-      "returns": "Easy Returns",
-      "returnsHint": "30-day return policy",
+      "freeDeliveryHint": "On orders over 500,000 Toman",
+      "returns": "Refunds",
+      "returnsHint": "Within 48 hours",
       "securePayment": "Secure Payment",
       "securePaymentHint": "100% secure checkout",
       "details": "Details",
       "specialOffers": "Special Offers",
+      "featuredDeal": "Featured deal",
       "hurryUp": "Hurry up! Time left for this offer:",
       "offerRemaining": "Remaining until the offer ends!",
       "colors": {
@@ -541,6 +543,51 @@
       "next": "Next",
       "morePages": "More pages",
       "pageLabel": "Page"
+    },
+
+    "homeBelow": {
+      "showcase": {
+        "title": "Special offers",
+        "viewAll": "View all products",
+        "error": "Could not load products",
+        "errorHint": "Something went wrong while loading products. Please try again.",
+        "empty": "No products to show yet",
+        "emptyHint": "New products will be added here soon.",
+        "emptyCta": "Browse the store"
+      },
+      "categories": {
+        "title": "Categories",
+        "viewAll": "View all",
+        "productCount": "{count, plural, one {# product} other {# products}}"
+      },
+      "carousels": {
+        "discountBadge": "Special discount",
+        "offerBadge": "Featured pick",
+        "freeShipping": "Free shipping",
+        "percentOff": "{discount}% off",
+        "previous": "Previous products",
+        "next": "Next products",
+        "offers": {
+          "title": "Special discounts",
+          "cta": "View all",
+          "upTo": "Up to {discount}% off",
+          "fallback": "Today's pick"
+        },
+        "bestSellers": {
+          "title": "Digitaz best sellers",
+          "cta": "View all"
+        }
+      },
+      "collection": {
+        "badge": "Sound collection",
+        "title": "Pure sound, no limits",
+        "description": "From professional headphones to everyday earbuds — a collection for hearing every detail, backed by authenticity guarantees and fast delivery.",
+        "bullet1": "Authentic products",
+        "bullet2": "Fast delivery across Iran",
+        "bullet3": "48-hour refunds",
+        "cta": "Explore the sound collection",
+        "imageAlt": "Curated headphones and earbuds from Digitaz"
+      }
     },
 
     "footer": {

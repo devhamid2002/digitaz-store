@@ -9,7 +9,7 @@ export function useActionQuery<T>(
   queryKey: QueryKey,
   action: () => Promise<ActionResult<T>>
 ) {
-  const { data, isLoading } = useQuery({
+  const { data, isLoading, isError } = useQuery({
     queryKey,
     // Action failures are already normalized, so retrying only delays the toast
     retry: false,
@@ -22,5 +22,5 @@ export function useActionQuery<T>(
     },
   });
 
-  return { data, isLoading };
+  return { data, isLoading, isError };
 }

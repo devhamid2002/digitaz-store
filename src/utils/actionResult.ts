@@ -29,6 +29,7 @@ export const ERROR_MESSAGE_KEYS: Record<string, string> = {
   CART_FETCH_FAILED: "cartFetchFailed",
   CART_INVALID: "cartInvalid",
   CART_EMPTY: "cartEmpty",
+  CART_CHANGED: "cartChanged",
   PRODUCT_OUT_OF_STOCK: "productOutOfStock",
   USER_NOT_FOUND: "userNotFound",
   USER_FETCH_FAILED: "userFetchFailed",

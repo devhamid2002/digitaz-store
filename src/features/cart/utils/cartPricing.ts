@@ -1,6 +1,6 @@
 // Checkout pricing lives here so the cart screen, the order review, and the
 // server-side order creation all apply exactly the same rule.
-export const FREE_SHIPPING_THRESHOLD = 100;
+export const FREE_SHIPPING_THRESHOLD = 500_000;
 export const DEFAULT_SHIPPING_PRICE = 100;
 
 type PriceableLine = {

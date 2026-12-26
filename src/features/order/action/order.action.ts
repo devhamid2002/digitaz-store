@@ -24,8 +24,12 @@ class CheckoutError extends Error {
 
 // The order is the source of truth for what is charged: prices, names and
 // stock are re-read inside the transaction instead of trusting the cart
-// snapshot or the client.
-export async function createOrder(paymentMethod: string) {
+// snapshot or the client. `reviewedTotalPrice` is only the total the customer
+// reviewed; it is compared against the server-calculated amount, never charged.
+export async function createOrder(
+  paymentMethod: string,
+  reviewedTotalPrice: number,
+) {
   try {
     const session = await auth();
 
@@ -35,6 +39,10 @@ export async function createOrder(paymentMethod: string) {
 
     if (!isValidPaymentMethod(paymentMethod)) {
       return toActionError(null, "PAYMENT_REQUIRED");
+    }
+
+    if (!Number.isInteger(reviewedTotalPrice) || reviewedTotalPrice < 0) {
+      return toActionError(null, "CART_CHANGED");
     }
 
     const cart = await getMyCart().catch(() => undefined);
@@ -125,6 +133,13 @@ export async function createOrder(paymentMethod: string) {
       }
 
       const totals = calculateCartTotals(orderItems);
+
+      // Never charge a different amount than the customer reviewed. The cart
+      // stays intact so the customer can refresh, review the new total and
+      // confirm it with a fresh submission.
+      if (totals.totalPrice !== reviewedTotalPrice) {
+        throw new CheckoutError("CART_CHANGED");
+      }
 
       const order = await tx.order.create({
         data: {

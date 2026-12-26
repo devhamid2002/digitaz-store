@@ -164,12 +164,54 @@ export async function getMyCart() {
 
   if (!cart) return undefined;
 
+  const storedItems = Array.isArray(cart.items)
+    ? (cart.items as CartItem[])
+    : [];
+  const productIds = [...new Set(storedItems.map((item) => item.productId))];
+  const products = productIds.length
+    ? await prisma.product.findMany({
+        where: { id: { in: productIds } },
+        select: { id: true, price: true },
+      })
+    : [];
+  const priceById = new Map(
+    products.map((product) => [product.id, product.price]),
+  );
+
+  let itemsChanged = false;
+  const items = storedItems.map((item) => {
+    const currentPrice = priceById.get(item.productId);
+
+    if (currentPrice === undefined || currentPrice === item.price) return item;
+
+    itemsChanged = true;
+    return { ...item, price: currentPrice };
+  });
+  const totals = calculateCartTotals(items);
+  const totalsChanged =
+    cart.itemsPrice !== totals.itemsPrice ||
+    cart.shippingPrice !== totals.shippingPrice ||
+    cart.totalPrice !== totals.totalPrice;
+
+  // Legacy carts can hold totals from an older shipping threshold, and a
+  // product price may have changed since the line was added. Repair the stored
+  // snapshot only when it differs so ordinary reads stay write-free.
+  if (itemsChanged || totalsChanged) {
+    await prisma.cart.update({
+      where: { id: cart.id },
+      data: {
+        ...(itemsChanged ? { items } : {}),
+        ...totals,
+      },
+    });
+  }
+
   return {
     ...cart,
-    items: cart.items as CartItem[],
-    itemsPrice: cart.itemsPrice.toString(),
-    totalPrice: cart.totalPrice.toString(),
-    shippingPrice: cart.shippingPrice.toString(),
+    items,
+    itemsPrice: totals.itemsPrice.toString(),
+    totalPrice: totals.totalPrice.toString(),
+    shippingPrice: totals.shippingPrice.toString(),
   };
 }
 
