@@ -1,0 +1,172 @@
+language: en-US
+
+tone_instructions: >-
+  Report only real bugs, security issues, performance problems, and meaningful
+  architecture improvements. Skip formatting, naming, comment wording, and
+  stylistic nits. Avoid duplicate or speculative findings; require evidence in
+  the changed code.
+
+reviews:
+  profile: chill
+
+  auto_review:
+    enabled: true
+    auto_incremental_review: true
+    drafts: false
+
+  high_level_summary: true
+  high_level_summary_in_walkthrough: false
+  changed_files_summary: true
+  collapse_walkthrough: true
+  sequence_diagrams: false
+  estimate_code_review_effort: true
+  poem: false
+  in_progress_fortune: false
+
+  path_filters:
+    - "!src/generated/**"
+    - "!.next/**"
+    - "!node_modules/**"
+    - "!public/**"
+    - "!data/**"
+    - "!.agents/**"
+    - "!.claude/**"
+    - "!.opencode/**"
+    - "!pnpm-lock.yaml"
+    - "!skills-lock.json"
+    - "!tsconfig.tsbuildinfo"
+    - "!next-env.d.ts"
+    - "!**/*.md"
+
+  path_instructions:
+    - path: "src/**"
+      instructions: |
+        Apply this baseline to all TypeScript and React changes:
+        - TypeScript: strict mode is enabled. Flag new `any`, unchecked `as` casts, non-null assertions, or loosely typed boundaries that hide runtime failures. Prefer `unknown` plus existing Zod schemas/type guards, and reuse existing domain types from `src/features/<domain>/types`.
+        - React/Next.js: prefer React Server Components. Require `"use client"` only on the smallest leaf that needs state, effects, browser APIs, or event handlers. Flag correctness/performance problems introduced by the change: unnecessary client boundaries, effects that cause render loops or request waterfalls, unstable keys/props causing re-renders, missing cleanup, or oversized client bundles.
+        - Architecture: follow `CONTEXT.md`. Keep pages in `src/app` thin, feature business logic in `src/features/<domain>/`, generic UI in `src/components/ui`, cross-feature app UI in `src/components/shared`, and infrastructure in `src/lib`. Check for an existing component, hook, utility, type, or action before accepting a duplicate. Do not recommend a new dependency unless the problem cannot be solved with the existing stack.
+        - Scope: report only actionable bugs, security issues, performance problems, and meaningful architectural/maintainability improvements. Do not report formatting, naming, import order, comment wording, or stylistic preferences.
+
+    - path: "src/app/**"
+      instructions: |
+        Enforce Next.js App Router and project routing conventions:
+        - `src/app/[locale]/...` pages and layouts should handle routing, metadata, and composition only; push domain logic and data access into `src/features/<domain>/`.
+        - Keep Server Components as the default. Respect async `params`/`searchParams` and route handler `params` promises in this Next.js 16 codebase; validate and parse inputs instead of passing raw strings to Prisma or `fetch`.
+        - Preserve next-intl locale routing for both `fa` (RTL) and `en`; flag missing/unsynced localized messages when UI text changes.
+        - `src/proxy.ts` is the Next.js 16 middleware entry (`proxy` export). Keep locale routing, protected-route checks, and admin role checks intact; proxy checks do not replace server-side authorization in actions and API routes.
+        - Route handlers under `src/app/api/**/route.ts` must also satisfy the API security guidance.
+
+    - path: "src/app/api/**/route.ts"
+      instructions: |
+        Treat API route handlers as public trust boundaries (`src/app/api/.../route.ts`, including auth OTP, payment, products, upload, and file-serving routes):
+        - Validate every param, query, JSON body, and FormData entry with Zod or existing validators before use. Reject malformed input with 4xx `jsonError` responses and keep the existing `{ data }` / `{ error: { code, message, details? } }` envelopes via `jsonData`/`jsonError`.
+        - Enforce authentication and authorization server-side with `auth()` / `getAdminSession()`. Check resource ownership and role, not just presence of an ID or session. Return 401/403 without leaking sensitive details.
+        - File handling: verify MIME type, size limits, allowlisted extensions, and safe server-generated names; never trust client filenames/paths or read arbitrary paths. Keep the existing protections in `src/app/api/products/upload/route.ts` and `src/app/api/uploads/products/[file]/route.ts`.
+        - Payment verification: validate the Zarinpal authority against the stored order, ownership, amount, and status; require idempotent/atomic state transitions (conditional `updateMany` or transaction) so callbacks cannot double-settle or bypass payment.
+        - Handle failures with appropriate status codes and logging that excludes secrets, tokens, OTP codes, credentials, and raw stack traces. Do not bypass or weaken OTP production guards in `src/lib/otp.ts`.
+
+    - path: "src/features/**"
+      instructions: |
+        Feature-based architecture rules for the actual layout under `src/features/<domain>/` (products, categories, cart, order, payment, auth, user, banners, themes, admin/{orders,products,users}):
+        - Keep feature UI in `components/`, server actions/data access in `actions/` (some features use the singular `action/` folder, e.g. `src/features/order/action/order.action.ts`), runtime schemas/guards in `types/*.validator.ts`, and pure helpers in `utils/`. Keep business rules out of `src/app`, and do not move feature-specific code into shared folders prematurely.
+        - Components must not call Prisma or backend HTTP directly; go through feature actions/services so validation, auth, error mapping, and caching stay in one layer. Prefer Server Components and use `"use client"` only where needed.
+        - Reuse existing feature types, components, hooks, actions, and utilities before accepting duplicates. Avoid single-use abstractions, prop drilling, and broad prop types; use existing domain types.
+        - When a change uses Prisma: select only needed fields, avoid N+1 queries or queries inside loops, paginate lists, use transactions/atomic conditional updates for multi-step writes (especially orders, cart, stock, payment), and rely on indexes for new filter/order patterns.
+
+    - path: "src/features/**/*.action.ts"
+      instructions: |
+        Server actions and data-access modules (`"use server"`) are trust boundaries:
+        - Validate and narrow all inputs (IDs, filters, form/FormData, checkout/address/payment payloads) with Zod or existing validators before database, API, or Prisma calls. Reject invalid input with the project's existing error codes/statuses.
+        - Enforce authentication with `auth()` and admin authorization with `getAdminSession()` where required, plus ownership checks for user-scoped records (orders, addresses, profile, cart) to prevent IDOR. Never trust client-supplied userId, role, price, or status.
+        - Build Prisma filters/orderBy/sort from validated allowlists, not raw client strings. Avoid cross-user data leaks; use `select`/minimal includes, pagination, and transactions for multi-step writes.
+        - Return the project's `ActionResult` envelope and map errors through existing helpers (`toActionError`, `ERROR_MESSAGE_KEYS`) instead of throwing raw errors across the server-action boundary. Never log or return secrets, OTP codes, password hashes, or stack traces.
+
+    - path: "src/features/**/types/**"
+      instructions: |
+        Keep domain types and runtime validators aligned:
+        - Each domain type file should have a nearby `<name>.validator.ts` using Zod schemas and `is<Name>` guards (see `products/types/product.ts` and `product.validator.ts`). Ensure schemas match the actual API/database response shape, reject unexpected payloads, and avoid `any`.
+        - Prefer `unknown` plus `safeParse`/narrowing at boundaries; avoid unchecked `as` casts and optionality that hides required fields. Reuse existing domain types instead of duplicating shapes across features/components.
+        - Validator changes are security-relevant: keep checks strict enough to reject invalid IDs, prices, quantities, payment statuses, and malformed nested data.
+
+    - path: "src/components/**"
+      instructions: |
+        Shared/reusable component standards:
+        - `src/components/ui` holds generic shadcn/base-ui primitives with no business logic; `src/components/shared` holds app-wide header/footer/navigation/shared components; `src/components/providers` holds client provider boundaries. Do not put feature-specific product/cart/order logic here.
+        - Check for an existing component or utility before creating a new one. Use existing Tailwind theme tokens and `cn()` for conditional classes; do not introduce a new styling system or dependency.
+        - Keep props typed and narrow, avoid unnecessary `"use client"` on wrapper/container components, keep state/effects in the smallest client leaf, use stable keys, clean up listeners/timers, and preserve accessibility (semantics, labels, focus/keyboard behavior).
+        - Flag maintainability concerns only when they cause real duplication, coupling, re-render/performance risk, or broken behavior.
+
+    - path: "src/hooks/**"
+      instructions: |
+        Hooks and query wrappers (`src/hooks/useActionQuery.ts` and new hooks):
+        - Avoid unnecessary re-renders and effects. Check stable dependency arrays, proper cleanup of subscriptions/timers/event listeners, and TanStack Query keys/invalidation to prevent stale or redundant requests.
+        - Do not recommend memoization or callbacks unless there is a concrete render-cost justification. Keep hooks reusable and free of feature-specific business logic.
+
+    - path: "src/context/**"
+      instructions: |
+        Redux/store state (`src/context/store.ts`, `src/context/hooks.ts`, `src/context/slices/**`):
+        - Keep reducers immutable and actions typed; flag state duplication, derived state stored unnecessarily, and updates that cause broad re-renders. Prefer narrow selectors over selecting whole slices.
+        - Check persistence/cookie/localStorage logic for secrets or sensitive user data leaks and for client/server rendering mismatches. Do not add global state for local component concerns.
+
+    - path: "src/utils/**"
+      instructions: |
+        Shared pure utilities and transport helpers (`fetchInstance.ts`, `actionResult.ts`, `actionError.ts`, `format.ts`):
+        - Keep helpers generic, side-effect free where possible, and typed without `any`. For transport/error helpers, validate unknown payloads and preserve the `{ data }` / `{ error }` contract and error mapping.
+        - Flag duplicated formatting/error logic, swallowed errors, or exposure of backend details/secrets to the client. Avoid changing shared helper behavior without checking existing callers.
+
+    - path: "src/lib/**"
+      instructions: |
+        Infrastructure and security-sensitive code (`src/lib/auth.ts`, `auth-gaurd.ts`, `otp.ts`, `prisma.ts`, `zarinpal.ts`, `apiResponse.ts`):
+        - Auth/OTP: validate and normalize identifiers; preserve OTP hashing, timing-safe comparison, expiry/attempt/cooldown limits, and production bypass guards. `BETA_OTP_CODE` must never be accepted in production unless explicitly and safely controlled. Check session role/ownership server-side and never expose secrets or sensitive tokens to the client.
+        - Prisma: reuse the singleton `prisma` client configured with `PrismaPg`; never instantiate clients per request or leak connection pools. Do not hand-edit the generated client in `src/generated/prisma`.
+        - Payment: verify authority, amount, order ownership, and status; use idempotent atomic updates and never mark an order paid on unverified or canceled callbacks or trust callback query params alone.
+        - Keep API response envelopes consistent and avoid leaking internal messages, stack traces, secrets, OTP codes, or tokens in logs or responses.
+
+    - path: "src/proxy.ts"
+      instructions: |
+        Next.js proxy (middleware):
+        - Preserve the single default `proxy` function export expected by Next.js 16, next-intl locale routing, protected-route handling, and admin role checks.
+        - Keep session-cart cookies `httpOnly`, `sameSite=lax`, and `secure` in production. Do not weaken route matching or bypass auth/admin redirects; treat proxy checks as defense-in-depth, not a replacement for authorization in actions/API routes.
+
+    - path: "prisma/**"
+      instructions: |
+        Prisma schema, migrations, and seed review:
+        - Check data integrity: required vs optional fields, defaults, unique constraints, relations, and intentional `onDelete` policies. Flag breaking/nullability changes without a migration and data backfill plan.
+        - Database design/performance: add indexes for new foreign-key lookups, filters, joins, and orderings used by `src/app/api` and `src/features`; avoid redundant indexes. Prefer normalized relations over unbounded JSON for queried data while respecting existing JSON fields.
+        - Review migration SQL for data loss, long locks/table rewrites, and backward compatibility. Keep `prisma/seed.ts` idempotent (upsert by stable keys) and free of secrets.
+        - Query patterns in code should use `select`/minimal includes, pagination, batching/includes instead of N+1, and `$transaction` or atomic updates for order, stock, cart, and payment state changes.
+
+    - path: "src/messages/**"
+      instructions: |
+        Localization:
+        - Keep `src/messages/en.json` and `src/messages/fa.json` in sync for every added/changed key. Flag missing keys, hardcoded user-facing strings, broken ICU placeholders/plurals, or RTL-only assumptions. Ignore pure wording preferences.
+
+    - path: "src/i18n/**"
+      instructions: |
+        Internationalization:
+        - Preserve next-intl routing conventions (`fa` default/RTL, `en` LTR) and locale prefix handling in `src/i18n/routing.ts`, `request.ts`, and `config.ts`. Flag regressions in locale detection, redirects, or middleware/proxy interaction.
+
+  tools:
+    eslint:
+      enabled: true
+      config_file: "eslint.config.mjs"
+    prismaLint:
+      enabled: true
+    reactDoctor:
+      enabled: true
+    gitleaks:
+      enabled: true
+    ast-grep:
+      enabled: true
+      essential_rules: true
+
+knowledge_base:
+  code_guidelines:
+    enabled: true
+    filePatterns:
+      - "AGENTS.md"
+      - "CLAUDE.md"
+      - "CONTEXT.md"
+
+chat:
+  auto_reply: true

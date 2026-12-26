@@ -52,3 +52,24 @@ export function formatDateTime(
 export function formatDateTimeFa(date: Date | string | null | undefined) {
   return formatDateTime(date, "fa");
 }
+
+export function formatReviewDateTime(
+  date: Date | string | null | undefined,
+  locale: Locale = "fa",
+) {
+  if (!date) return "";
+
+  if (locale === "en") {
+    return formatDateTime(date, "en");
+  }
+
+  const value = new Date(date);
+  const day = new Intl.DateTimeFormat("fa-IR", {
+    dateStyle: "medium",
+  }).format(value);
+  const time = new Intl.DateTimeFormat("fa-IR", {
+    timeStyle: "short",
+  }).format(value);
+
+  return `${day} ساعت ${time}`;
+}
