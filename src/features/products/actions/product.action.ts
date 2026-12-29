@@ -73,3 +73,37 @@ export async function getProductBySlug(
     return toActionError(error, "PRODUCT_FETCH_FAILED");
   }
 }
+
+// Same-category products are the primary relation; when a category has no
+// siblings, fall back to products sharing the same brand. Failures render no
+// related section instead of failing the product page.
+export async function getRelatedProducts(
+  product: Pick<Product, "id" | "category" | "brand">,
+  limit = 4
+): Promise<Product[]> {
+  const categoryResult = await getProducts({
+    category: product.category,
+    limit: limit + 1,
+  });
+
+  const categoryRelated =
+    "data" in categoryResult
+      ? categoryResult.data.products
+          .filter((item) => item.id !== product.id)
+          .slice(0, limit)
+      : [];
+
+  if (categoryRelated.length > 0) return categoryRelated;
+
+  const brand = product.brand.trim();
+  if (!brand) return [];
+
+  const catalogResult = await getProducts({ limit: 100 });
+  if (!("data" in catalogResult)) return [];
+
+  return catalogResult.data.products
+    .filter(
+      (item) => item.id !== product.id && item.brand.trim() === brand
+    )
+    .slice(0, limit);
+}

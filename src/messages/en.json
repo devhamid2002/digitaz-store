@@ -315,6 +315,16 @@
     },
 
     "product": {
+      "tabs": {
+        "description": "Description",
+        "specifications": "Technical Specifications",
+        "reviews": "Customer Reviews"
+      },
+      "descriptionEmpty": "No description is available for this product.",
+      "specification": "Specification",
+      "specificationValue": "Value",
+      "specificationsEmpty": "No technical specifications are available for this product.",
+      "relatedProducts": "Related Products",
       "color": "Color",
       "size": "Size",
       "addToCart": "Add to cart",
@@ -355,6 +365,8 @@
       "summaryTitle": "Smart review analysis",
       "summaryError": "Sorry, we couldn't analyze the reviews right now. Please check back in a little while.",
       "subtitle": "{count, plural, one {# review} other {# reviews}}",
+      "averageRating": "Average rating",
+      "ratingsCount": "{count, plural, one {# rating} other {# ratings}}",
       "writeReview": "Write a review",
       "signInToReview": "Sign in to write a review",
       "alreadyReviewed": "Review submitted",

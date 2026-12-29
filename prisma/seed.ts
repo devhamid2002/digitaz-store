@@ -21,9 +21,15 @@ interface ProductColorSeed {
   hex: string;
 }
 
+interface ProductAttributeSeed {
+  label: string;
+  value: string;
+}
+
 interface ProductSpecificationsSeed {
   colors?: ProductColorSeed[];
   sizes?: string[];
+  attributes?: ProductAttributeSeed[];
 }
 
 interface BannerSeed {
@@ -51,7 +57,9 @@ interface ProductSeed {
 }
 
 // Fallback variants keep reseeds consistent when data.json omits them
-const DEFAULT_SPECIFICATIONS: Required<ProductSpecificationsSeed> = {
+const DEFAULT_SPECIFICATIONS: Required<
+  Pick<ProductSpecificationsSeed, "colors" | "sizes">
+> = {
   colors: [
     { name: "خاکستری ذغالی", hex: "#3a3f44" },
     { name: "خاکستری روشن", hex: "#d1d5db" },
@@ -69,6 +77,9 @@ function toSpecifications(
   return {
     colors: specifications?.colors ?? DEFAULT_SPECIFICATIONS.colors,
     sizes: specifications?.sizes ?? DEFAULT_SPECIFICATIONS.sizes,
+    ...(specifications?.attributes
+      ? { attributes: specifications.attributes }
+      : {}),
   } as unknown as Prisma.InputJsonValue;
 }
 

@@ -585,145 +585,299 @@
     {
       "id": "p1",
       "slug": "ipad-pro-12-m4",
-      "name": "تبلت ۱۰.۹ اینچی، رم ۸ گیگابایتی، رام ۱۲۸ گیگابایتی، ۳۲ گیگابایت",
-      "category": "لوازم جانبی، موبایل و تبلت",
-      "description": "تبلت ۱۰.۹ اینچی، رم ۸ گیگابایتی، رام ۱۲۸ گیگابایتی، ۳۲ گیگابایت",
+      "name": "گوشی موبایل اپل iPhone 15 Pro - ظرفیت ۱۲۸ گیگابایت - تیتانیوم آبی",
+      "category": "موبایل و تبلت",
+      "description": "گوشی هوشمند اپل iPhone 15 Pro با بدنه تیتانیومی در رنگ تیتانیوم آبی، دوربین سه‌گانه ۴۸ مگاپیکسلی، دکمه Action و پورت USB-C. این نسخه با ظرفیت حافظه ۱۲۸ گیگابایت عرضه می‌شود.",
       "image": "/images/mobile/01.png",
-      "price": 7580000,
-      "originalPrice": 8880000,
-      "discount": 12,
+      "price": 72000000,
+      "originalPrice": 80000000,
+      "discount": 10,
       "brand": "Apple",
       "stock": 5,
       "rating": 5,
       "ratingCount": 1,
       "viewCount": 0,
-      "isFeatured": true
+      "isFeatured": true,
+      "specifications": {
+        "colors": [
+          {
+            "name": "تیتانیوم آبی",
+            "hex": "#35495a"
+          }
+        ],
+        "sizes": [],
+        "attributes": [
+          { "label": "ظرفیت حافظه", "value": "۱۲۸ گیگابایت" },
+          { "label": "دوربین", "value": "سه‌گانه ۴۸ مگاپیکسلی" },
+          { "label": "پورت", "value": "USB-C" },
+          { "label": "جنس بدنه", "value": "تیتانیوم" },
+          { "label": "دکمه", "value": "Action" }
+        ]
+      }
     },
     {
       "id": "p2",
       "slug": "smart-fridge",
-      "name": "فریزر هوشمند کلاسیک",
-      "category": "لوازم جانبی",
-      "description": "فریزر هوشمند کلاسیک با امکانات پیشرفته",
+      "name": "گوشی موبایل اپل iPhone 15 - ظرفیت ۱۲۸ گیگابایت - مشکی",
+      "category": "موبایل و تبلت",
+      "description": "گوشی هوشمند اپل iPhone 15 با نمایشگر ۶.۱ اینچی Super Retina XDR و Dynamic Island، دوربین دوگانه ۴۸ مگاپیکسلی، تراشه A16 Bionic و پورت USB-C. این نسخه با ظرفیت حافظه ۱۲۸ گیگابایت و رنگ مشکی عرضه می‌شود.",
       "image": "/images/mobile/02.png",
-      "price": 8500000,
-      "brand": "Samsung",
+      "price": 48000000,
+      "brand": "Apple",
       "stock": 8,
       "rating": 4,
       "ratingCount": 2,
-      "viewCount": 0
+      "viewCount": 0,
+      "specifications": {
+        "colors": [
+          {
+            "name": "مشکی",
+            "hex": "#2c2c2e"
+          }
+        ],
+        "sizes": [],
+        "attributes": [
+          { "label": "ظرفیت حافظه", "value": "۱۲۸ گیگابایت" },
+          { "label": "نمایشگر", "value": "۶.۱ اینچ Super Retina XDR با Dynamic Island" },
+          { "label": "دوربین", "value": "دوگانه ۴۸ مگاپیکسلی" },
+          { "label": "تراشه", "value": "A16 Bionic" },
+          { "label": "پورت", "value": "USB-C" }
+        ]
+      }
     },
     {
       "id": "p3",
       "slug": "tablet-keyboard-10",
-      "name": "تبلت با کیبورد، ۱۰ اینچی",
-      "category": "کامپیوتر و لپتاب",
-      "description": "تبلت با کیبورد ۱۰ اینچی هشت هسته‌ای اندروید...",
+      "name": "گوشی موبایل اپل iPhone 15 Pro - ظرفیت ۲۵۶ گیگابایت - تیتانیوم آبی",
+      "category": "موبایل و تبلت",
+      "description": "گوشی هوشمند اپل iPhone 15 Pro با بدنه تیتانیومی در رنگ تیتانیوم آبی، دوربین سه‌گانه ۴۸ مگاپیکسلی، دکمه Action و پورت USB-C. این نسخه با ظرفیت حافظه ۲۵۶ گیگابایت عرضه می‌شود.",
       "image": "/images/mobile/01.png",
-      "price": 11370000,
-      "brand": "Generic",
+      "price": 82000000,
+      "brand": "Apple",
       "stock": 15,
       "rating": 5,
       "ratingCount": 2,
-      "viewCount": 0
+      "viewCount": 0,
+      "specifications": {
+        "colors": [
+          {
+            "name": "تیتانیوم آبی",
+            "hex": "#35495a"
+          }
+        ],
+        "sizes": [],
+        "attributes": [
+          { "label": "ظرفیت حافظه", "value": "۲۵۶ گیگابایت" },
+          { "label": "دوربین", "value": "سه‌گانه ۴۸ مگاپیکسلی" },
+          { "label": "پورت", "value": "USB-C" },
+          { "label": "جنس بدنه", "value": "تیتانیوم" },
+          { "label": "دکمه", "value": "Action" }
+        ]
+      }
     },
     {
       "id": "p4",
       "slug": "vr-headset",
-      "name": "هدست واقعیت مجازی سارکار با آبرون",
-      "category": "دوربین و فیلم، لوازم جانبی",
-      "description": "هدست واقعیت مجازی سارکار با آبرون",
+      "name": "هدفون بی‌سیم اپل AirPods Max - خاکستری فضایی",
+      "category": "هدفون و صوتی",
+      "description": "هدفون دورگوش اپل AirPods Max با بدنه آلومینیومی، هدبند مشبک و بالشتک‌های فوم حافظه‌دار؛ مجهز به حذف نویز فعال و صدای فضایی است و با دیجیتال کراون کنترل می‌شود.",
       "image": "/images/headphone/01.png",
-      "price": 3000000,
-      "brand": "Sarkar",
+      "price": 28900000,
+      "brand": "Apple",
       "stock": 20,
       "rating": 5,
       "ratingCount": 2,
-      "viewCount": 0
+      "viewCount": 0,
+      "specifications": {
+        "colors": [
+          {
+            "name": "خاکستری فضایی",
+            "hex": "#4b4b4d"
+          }
+        ],
+        "sizes": [],
+        "attributes": [
+          { "label": "نوع", "value": "هدفون دورگوش بی‌سیم" },
+          { "label": "جنس بدنه", "value": "آلومینیوم" },
+          { "label": "هدبند", "value": "مشبک" },
+          { "label": "بالشتک", "value": "فوم حافظه‌دار" },
+          { "label": "ویژگی صوتی", "value": "حذف نویز فعال، صدای فضایی" },
+          { "label": "کنترل", "value": "دیجیتال کراون" }
+        ]
+      }
     },
     {
       "id": "p5",
       "slug": "hepa-air-filter",
-      "name": "فیلتر HEPA تصفیه کننده هوای خانگی H11",
-      "category": "گیمینگ، لوازم جانبی",
-      "description": "فیلتر HEPA تصفیه کننده هوای خانگی H11",
+      "name": "ایرباد بی‌سیم اپل AirPods Pro - سفید",
+      "category": "هدفون و صوتی",
+      "description": "ایرباد بی‌سیم اپل AirPods Pro با طراحی درون‌گوشی و سری‌های سیلیکونی، حذف نویز فعال و حالت شفافیت؛ همراه با کیس شارژ برای نگهداری و شارژ آسان.",
       "image": "/images/headphone/02.png",
-      "price": 980000,
-      "brand": "Generic",
+      "price": 14900000,
+      "brand": "Apple",
       "stock": 30,
       "rating": 5,
       "ratingCount": 1,
-      "viewCount": 0
+      "viewCount": 0,
+      "specifications": {
+        "colors": [
+          {
+            "name": "سفید",
+            "hex": "#f5f5f7"
+          }
+        ],
+        "sizes": [],
+        "attributes": [
+          { "label": "نوع", "value": "ایرباد بی‌سیم درون‌گوشی" },
+          { "label": "سری", "value": "سیلیکونی" },
+          { "label": "ویژگی صوتی", "value": "حذف نویز فعال، حالت شفافیت" },
+          { "label": "همراه", "value": "کیس شارژ" }
+        ]
+      }
     },
     {
       "id": "p6",
       "slug": "macbook-air-m3",
-      "name": "لپ تاپ میت بوک ۱۴ اینچی فول اچ دی",
-      "category": "کامپیوتر و لپتاب",
-      "description": "لپ تاپ میت بوک ۱۴ اینچی فول اچ دی",
+      "name": "لپ‌تاپ ۱۴ اینچی اپل MacBook Pro M3 - مشکی فضایی",
+      "category": "کامپیوتر و لپ‌تاپ",
+      "description": "لپ‌تاپ حرفه‌ای اپل MacBook Pro 14 اینچی با بدنه مشکی فضایی (Space Black)، نمایشگر Liquid Retina XDR با بریدگی دوربین و تراشه سری M3؛ مناسب کارهای حرفه‌ای و خلاقانه.",
       "image": "/images/macbook/01.png",
-      "price": 36900000,
-      "brand": "Huawei",
+      "price": 129990000,
+      "brand": "Apple",
       "stock": 10,
       "rating": 5,
       "ratingCount": 5,
-      "viewCount": 0
+      "viewCount": 0,
+      "specifications": {
+        "colors": [
+          {
+            "name": "مشکی فضایی",
+            "hex": "#2b2d30"
+          }
+        ],
+        "sizes": [],
+        "attributes": [
+          { "label": "اندازه نمایشگر", "value": "۱۴ اینچ" },
+          { "label": "نوع نمایشگر", "value": "Liquid Retina XDR" },
+          { "label": "تراشه", "value": "M3" },
+          { "label": "ویژگی نمایشگر", "value": "بریدگی دوربین" }
+        ]
+      }
     },
     {
       "id": "p7",
       "slug": "apple-earbuds",
-      "name": "ایرباد اپل با جک هدفون ۳.۵ میلی متری - سفید",
-      "category": "لوازم جانبی، هدفون",
-      "description": "ایرباد اپل با جک هدفون ۳.۵ میلی متری - سفید",
+      "name": "هدفون بی‌سیم Beats Studio3 Wireless - مشکی",
+      "category": "هدفون و صوتی",
+      "description": "هدفون دورگوش بی‌سیم Beats Studio3 Wireless با حذف نویز فعال Pure ANC، طراحی تاشو و بالشتک‌های نرم؛ با بدنه مشکی مات و لوگوی Beats.",
       "image": "/images/headphone/03.png",
-      "price": 450000,
-      "brand": "Apple",
+      "price": 12500000,
+      "brand": "Beats",
       "stock": 50,
       "rating": 5,
       "ratingCount": 1,
-      "viewCount": 0
+      "viewCount": 0,
+      "specifications": {
+        "colors": [
+          {
+            "name": "مشکی",
+            "hex": "#1c1c1e"
+          }
+        ],
+        "sizes": [],
+        "attributes": [
+          { "label": "نوع", "value": "هدفون دورگوش بی‌سیم" },
+          { "label": "حذف نویز", "value": "فعال Pure ANC" },
+          { "label": "طراحی", "value": "تاشو" }
+        ]
+      }
     },
     {
       "id": "p8",
       "slug": "hair-dryer",
-      "name": "اتو بخار میکرو، تو بخار کوچک قابل حمل",
-      "category": "کامپیوتر و لپتاب",
-      "description": "اتو بخار میکرو، تو بخار کوچک قابل حمل",
+      "name": "هدفون بی‌سیم دورگوش سنهایزر (Sennheiser) سری HD 4 - مشکی",
+      "category": "هدفون و صوتی",
+      "description": "هدفون دورگوش بی‌سیم سنهایزر از سری HD 4 با بدنه مشکی و جزئیات نقره‌ای، بالشتک‌های نرم و طراحی تاشو برای حمل‌ونقل آسان.",
       "image": "/images/headphone/04.png",
-      "price": 380000,
-      "brand": "Generic",
+      "price": 8900000,
+      "brand": "Sennheiser",
       "stock": 40,
       "rating": 5,
       "ratingCount": 1,
-      "viewCount": 0
+      "viewCount": 0,
+      "specifications": {
+        "colors": [
+          {
+            "name": "مشکی",
+            "hex": "#1c1c1e"
+          }
+        ],
+        "sizes": [],
+        "attributes": [
+          { "label": "نوع", "value": "هدفون دورگوش بی‌سیم" },
+          { "label": "سری", "value": "HD 4" },
+          { "label": "طراحی", "value": "تاشو" },
+          { "label": "بالشتک", "value": "نرم" }
+        ]
+      }
     },
     {
       "id": "p9",
       "slug": "coffee-warmer",
-      "name": "گرمکن فنجان قهوه USB رومیزی",
-      "category": "لوازم جانبی",
-      "description": "گرمکن فنجان قهوه USB رومیزی",
+      "name": "هدفون بی‌سیم دورگوش فیلیپس (Philips) - مشکی",
+      "category": "هدفون و صوتی",
+      "description": "هدفون دورگوش بی‌سیم فیلیپس با بدنه مشکی و جزئیات نقره‌ای، بالشتک‌های نرم و کنترل‌های تعبیه‌شده روی گوشی برای تنظیم صدا و پخش.",
       "image": "/images/headphone/05.png",
-      "price": 960000,
-      "brand": "Generic",
+      "price": 4900000,
+      "brand": "Philips",
       "stock": 25,
       "rating": 5,
       "ratingCount": 1,
-      "viewCount": 0
+      "viewCount": 0,
+      "specifications": {
+        "colors": [
+          {
+            "name": "مشکی",
+            "hex": "#1c1c1e"
+          }
+        ],
+        "sizes": [],
+        "attributes": [
+          { "label": "نوع", "value": "هدفون دورگوش بی‌سیم" },
+          { "label": "کنترل", "value": "تعبیه‌شده روی گوشی برای تنظیم صدا و پخش" },
+          { "label": "بالشتک", "value": "نرم" }
+        ]
+      }
     },
     {
       "id": "p10",
       "slug": "iphone-15-pro-max",
-      "name": "آیفون ۱۵ پرو مکس",
-      "category": "لوازم جانبی، موبایل و تبلت",
-      "description": "گوشی هوشمند اپل آیفون ۱۵ پرو مکس با تراشه A17 Pro و دوربین ۴۸ مگاپیکسلی",
+      "name": "گوشی موبایل اپل iPhone 15 - ظرفیت ۲۵۶ گیگابایت - مشکی",
+      "category": "موبایل و تبلت",
+      "description": "گوشی هوشمند اپل iPhone 15 با نمایشگر ۶.۱ اینچی Super Retina XDR و Dynamic Island، دوربین دوگانه ۴۸ مگاپیکسلی، تراشه A16 Bionic و پورت USB-C. این نسخه با ظرفیت حافظه ۲۵۶ گیگابایت و رنگ مشکی عرضه می‌شود.",
       "image": "/images/mobile/04.png",
-      "price": 89990000,
+      "price": 54000000,
       "brand": "Apple",
       "stock": 25,
       "rating": 5,
       "ratingCount": 4,
-      "viewCount": 0
+      "viewCount": 0,
+      "specifications": {
+        "colors": [
+          {
+            "name": "مشکی",
+            "hex": "#2c2c2e"
+          }
+        ],
+        "sizes": [],
+        "attributes": [
+          { "label": "ظرفیت حافظه", "value": "۲۵۶ گیگابایت" },
+          { "label": "نمایشگر", "value": "۶.۱ اینچ Super Retina XDR با Dynamic Island" },
+          { "label": "دوربین", "value": "دوگانه ۴۸ مگاپیکسلی" },
+          { "label": "تراشه", "value": "A16 Bionic" },
+          { "label": "پورت", "value": "USB-C" }
+        ]
+      }
     }
   ],
   "banners": [

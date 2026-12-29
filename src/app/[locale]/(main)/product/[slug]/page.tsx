@@ -2,12 +2,16 @@ import { Suspense } from "react";
 import { setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
-import { getProductBySlug } from "@/features/products/actions/product.action";
+import {
+  getProductBySlug,
+  getRelatedProducts,
+} from "@/features/products/actions/product.action";
 import ProductGallery from "@/features/products/components/ProductGallery";
 import ProductDetails from "@/features/products/components/ProductDetails";
+import ProductTabs from "@/features/products/components/ProductTabs";
+import RelatedProducts from "@/features/products/components/RelatedProducts";
 import { getMyCart } from "@/features/cart/actions/cart.action";
 import { getProductReviews } from "@/features/reviews/actions/review.action";
-import ProductReviews from "@/features/reviews/components/ProductReviews";
 import ReviewSummary, {
   ReviewSummarySkeleton,
 } from "@/features/reviews/components/ReviewSummary";
@@ -49,6 +53,7 @@ export default async function ProductPage({ params }: Props) {
 
   const product = result.data;
   const reviews = "data" in reviewsResult ? reviewsResult.data : [];
+  const relatedProducts = await getRelatedProducts(product);
 
   return (
     <main className="mx-auto my-4 w-full max-w-[1440px]">
@@ -61,10 +66,11 @@ export default async function ProductPage({ params }: Props) {
             cart={cart}
           />
         </div>
+      </div>
 
-        <ProductReviews
-          slug={product.slug}
-          productName={product.name}
+      <div className="mx-auto mt-6 px-4 py-8 rounded-2xl shadow dark:bg-neutral-900">
+        <ProductTabs
+          product={product}
           initialReviews={reviews}
           isAuthenticated={Boolean(session?.user)}
           summarySlot={
@@ -76,6 +82,8 @@ export default async function ProductPage({ params }: Props) {
           }
         />
       </div>
+
+      <RelatedProducts products={relatedProducts} />
     </main>
   );
 }

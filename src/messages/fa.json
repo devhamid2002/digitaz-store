@@ -315,6 +315,16 @@
     },
 
     "product": {
+      "tabs": {
+        "description": "توضیحات",
+        "specifications": "مشخصات فنی",
+        "reviews": "دیدگاه کاربران"
+      },
+      "descriptionEmpty": "توضیحاتی برای این محصول ثبت نشده است.",
+      "specification": "مشخصه",
+      "specificationValue": "مقدار",
+      "specificationsEmpty": "مشخصات فنی برای این محصول ثبت نشده است.",
+      "relatedProducts": "محصولات مرتبط",
       "color": "رنگ",
       "size": "سایز",
       "addToCart": "افزودن به سبد خرید",
@@ -355,6 +365,8 @@
       "summaryTitle": "تحلیل هوشمند نظرات",
       "summaryError": "متأسفیم، تحلیل نظرات در حال حاضر امکان‌پذیر نیست. لطفاً کمی بعد دوباره سر بزنید.",
       "subtitle": "{count} دیدگاه",
+      "averageRating": "میانگین امتیاز",
+      "ratingsCount": "{count} امتیاز",
       "writeReview": "ثبت دیدگاه",
       "signInToReview": "برای ثبت دیدگاه وارد شوید",
       "alreadyReviewed": "دیدگاه شما ثبت شد",

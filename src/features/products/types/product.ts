@@ -3,9 +3,15 @@ export interface ProductColor {
   hex: string;
 }
 
+export interface ProductAttribute {
+  label: string;
+  value: string;
+}
+
 export interface ProductSpecifications {
   colors: ProductColor[];
   sizes: string[];
+  attributes?: ProductAttribute[];
 }
 
 export interface Product {

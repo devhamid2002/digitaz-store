@@ -1,6 +1,7 @@
 import { z } from "zod";
 import type {
   Product,
+  ProductAttribute,
   ProductColor,
   ProductSpecifications,
   ProductsResponse,
@@ -13,10 +14,16 @@ export const productColorSchema: z.ZodType<ProductColor> = z.object({
   hex: z.string(),
 });
 
+export const productAttributeSchema: z.ZodType<ProductAttribute> = z.object({
+  label: z.string(),
+  value: z.string(),
+});
+
 export const productSpecificationsSchema: z.ZodType<ProductSpecifications> =
   z.object({
     colors: z.array(productColorSchema),
     sizes: z.array(z.string()),
+    attributes: z.array(productAttributeSchema).optional(),
   });
 
 export const productSchema: z.ZodType<Product> = z.object({
